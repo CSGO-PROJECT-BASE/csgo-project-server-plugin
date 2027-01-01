@@ -1,0 +1,31 @@
+/**
+ * CS:GO Project, 7 Nov 2026: fix for random server crashes.
+ *
+ * SourceMod finds the game's entity list (gEntList) on Linux with the short
+ * "LevelShutdown" pattern in core.games/engine.csgo.txt, which is not unique.
+ * server.so has text relocations, so its code bytes change with the address it
+ * is loaded at. On some starts (e.g. server.so loaded around 0xE7000000) that
+ * short pattern also matches 2 wrong places earlier in the code, SourceMod takes
+ * the first, and SDKHooks then registers itself 53472 bytes too early - inside
+ * the entity table - and keeps writing over it: crashes at startup or later in
+ * busy games. Found from the 18:50 crash memory dumps of server1.
+ *
+ * This is the same place, 40 bytes long, with only the gEntList address itself
+ * left as a wildcard (the calls are relative jumps inside server.so that are not
+ * relocated). Tested: one match, the right one, on disk and in both dumps.
+ * Read offset stays 14 ("gEntList" in core.games/engine.csgo.txt).
+ */
+"Games"
+{
+	"#default"
+	{
+		"Signatures"
+		{
+			"LevelShutdown"
+			{
+				"library"	"server"
+				"linux"		"\xE8\xCC\x06\x17\x00\xE8\x47\x82\xF9\xFF\x83\xEC\x0C\x68\x2A\x2A\x2A\x2A\xE8\xCA\xDD\xF8\xFF\x83\xC4\x10\xE8\x52\x6D\x12\x00\xE8\x6D\x9D\x03\x00\x83\xEC\x0C\x6A"
+			}
+		}
+	}
+}

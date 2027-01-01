@@ -1,0 +1,18 @@
+HONOUR DUELS
+============
+
+One against one duels on arena maps, up to five at once. Both players get the
+same weapon, body armour without a helmet and no grenades. First to 10 rounds
+wins. A player who leaves has 90 seconds to come back.
+
+The host sets duels up: a player challenges somebody in the launcher, and the
+host gives the pair a free arena over RCON.
+
+SETTING IT UP
+1. Compile the plugin with "Compile the plugin.bat" (it uses the SourceMod
+   package you unpacked for the main plugin).
+2. Copy the addons and cfg folders onto a server of its own.
+3. Get the duel maps with "Get the honour duel maps.bat". They were made by
+   other people and are on the Steam Workshop, so they are not in here.
+4. Put the server's address in csgo_project_duels.example.cfg in the host
+   folder and take ".example" out of the file's name.

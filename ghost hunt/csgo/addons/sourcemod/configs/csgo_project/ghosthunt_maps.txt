@@ -1,0 +1,19 @@
+// Ghost Hunt maps. One map per line.
+// Ghost Hunt switches on when one of these maps loads, and picks the next map from here.
+// Put the word feel after a normal map to give it the dark Halloween look
+// (darker light, fog and a night sky). Halloween maps do not need it.
+
+de_mirage feel
+de_inferno feel
+de_overpass feel
+de_cache feel
+de_vertigo feel
+
+// Halloween maps. Once a map's .bsp file is in csgo/maps on the server,
+// add its name here without the .bsp, one per line, for example:
+// de_mapname_halloween
+
+de_dust2_halloween_new_v2
+de_nuke_halloween
+cs_deadhouse
+cs_helloween_mansion

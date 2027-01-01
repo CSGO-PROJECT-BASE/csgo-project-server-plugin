@@ -1,0 +1,24 @@
+GHOST HUNT
+==========
+
+A hide and seek mode for Halloween. Ghosts are hard to see, hunters look for
+them with lanterns. It switches itself on when a map in its list loads, and
+switches the main match plugin off on that server.
+
+SETTING IT UP
+1. Compile csgo/addons/sourcemod/scripting/csgo_project_ghosthunt.sp with
+   SourceMod 1.12, the same way as the main plugin.
+2. Copy the addons folder onto a server of its own.
+3. The map list is csgo/addons/sourcemod/configs/csgo_project/ghosthunt_maps.txt.
+   A map that is not on the server is skipped.
+4. Add -maxplayers_override 16 to the server's start command.
+
+NOT IN HERE
+The sounds, the two darkening colour files and the Halloween maps. The maps
+were made by other people and are on the Steam Workshop:
+- Dust 2 Halloween, id 2268168992
+- Nuke Halloween, id 1896194449
+- cs_deadhouse, id 298307292
+- Halloween Mansion, id 187195238
+Put your own sounds in csgo/sound/csgo_project/ghosthunt. The plugin's code
+says which names it looks for.

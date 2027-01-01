@@ -1,0 +1,9 @@
+# Things a build or a program makes by itself
+__pycache__/
+node_modules/
+*.log
+*.bak*
+.vs/
+.vscode/
+*.smx
+settings.txt
